@@ -1,0 +1,6 @@
+
+node_modules/
+flights.db
+flights.db-shm
+flights.db-wal
+.env

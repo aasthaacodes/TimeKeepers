@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeKeepers | Pilot Logbook</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <h2>✈ TimeKeepers</h2>
+        <p class="subtitle">PILOT LOGBOOK</p>
+
+        <nav>
+            <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+            <button class="nav-btn" data-page="add">Add Flight</button>
+            <button class="nav-btn" data-page="history">Flight History</button>
+            <button class="nav-btn" data-page="calculator">Hours Calculator</button>
+            <button class="nav-btn" data-page="profile">My Profile</button>
+        </nav>
+
+        <div class="sidebar-footer">Your journey, logged.</div>
+    </aside>
+
+    <main class="main">
+        <header>
+            <div>
+                <p class="eyebrow">FLIGHT MANAGEMENT SYSTEM</p>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+            <span class="status">● Logbook Active</span>
+        </header>
+
+        <section id="dashboard" class="page">
+            <div class="welcome">
+                <div>
+                    <p>WELCOME ABOARD</p>
+                    <h2>Your flights. Your journey.</h2>
+                    <span>Keep every flight recorded in one place.</span>
+                </div>
+                <span class="plane-art">✈</span>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span>Total Flight Hours</span>
+                    <h2 id="totalHours">0.00</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Total Flights</span>
+                    <h2 id="totalFlights">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Aircraft Flown</span>
+                    <h2 id="totalAircraft">0</h2>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <h2>Recent Flights</h2>
+                <button class="outline-btn" onclick="showPage('history')">View All</button>
+            </div>
+            <div id="recentFlights" class="panel">
+                No flights recorded yet.
+            </div>
+
+            <button class="primary-btn" onclick="showPage('add')">+ Add New Flight</button>
+        </section>
+
+        <section id="add" class="page hidden">
+            <div class="panel">
+                <h2>Record a New Flight</h2>
+                <p class="muted">Enter the details of your flight below.</p>
+
+                <form id="flightForm">
+                    <div class="form-grid">
+                        <label>Date of Flight
+                            <input type="date" id="date" required>
+                        </label>
+
+                        <label>Pilot Name
+                            <input type="text" id="pilot" required>
+                        </label>
+
+                        <label>Aircraft Type
+                            <input type="text" id="aircraft" placeholder="e.g. Boeing 737" required>
+                        </label>
+
+                        <label>Registration Number
+                            <input type="text" id="registration" placeholder="e.g. VT-ABC" required>
+                        </label>
+
+                        <label>Departure Airport
+                            <input type="text" id="departure" required>
+                        </label>
+
+                        <label>Arrival Airport
+                            <input type="text" id="arrival" required>
+                        </label>
+
+                        <label>Departure Time
+                            <input type="time" id="departureTime" required>
+                        </label>
+
+                        <label>Arrival Time
+                            <input type="time" id="arrivalTime" required>
+                        </label>
+
+                        <label>Flight Duration (Hours)
+                            <input type="number" id="duration" min="0.01" step="0.01" required>
+                        </label>
+
+                        <label>Flight Type
+                            <select id="flightType">
+                                <option>Domestic</option>
+                                <option>International</option>
+                                <option>Training</option>
+                                <option>Other</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <label>Remarks
+                        <textarea id="remarks" rows="3" placeholder="Additional flight information..."></textarea>
+                    </label>
+
+                    <button type="submit" class="primary-btn">Save Flight</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="history" class="page hidden">
+            <div class="panel">
+                <h2>Flight History</h2>
+                <div class="filters">
+                    <input type="search" id="search" placeholder="Search flights...">
+                    <input type="date" id="filterDate">
+                    <input type="text" id="filterAircraft" placeholder="Aircraft type">
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Aircraft</th>
+                                <th>Route</th>
+                                <th>Hours</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="flightTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="calculator" class="page hidden">
+            <div class="stats">
+                <div class="stat-card">
+                    <span>Total Flying Hours</span>
+                    <h2 id="calcHours">0.00</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Number of Flights</span>
+                    <h2 id="calcFlights">0</h2>
+                </div>
+            </div>
+            <div class="panel">
+                <h2>Aircraft-wise Flight Hours</h2>
+                <div id="aircraftHours">No records available.</div>
+            </div>
+        </section>
+
+        <section id="profile" class="page hidden">
+            <div class="panel">
+                <h2>Pilot Profile</h2>
+                <form id="profileForm">
+                    <label>Pilot Name
+                        <input type="text" id="profileName" required>
+                    </label>
+                    <label>License Details
+                        <input type="text" id="license">
+                    </label>
+                    <label>Additional Information
+                        <textarea id="information" rows="4"></textarea>
+                    </label>
+                    <button class="primary-btn" type="submit">Save Profile</button>
+                </form>
+            </div>
+        </section>
+
+        <footer>© 2026 TimeKeepers | Pilot Logbook Management System</footer>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
